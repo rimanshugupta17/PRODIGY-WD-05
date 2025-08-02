@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div class="container">
+    <h2>🌤 Weather App</h2>
+    <input type="text" id="cityInput" placeholder="Enter city name" />
+    <br />
+    <button onclick="getWeather()">Get Weather</button>
+    <div id="weatherInfo"></div>
+  </div>
+
+  <script>
+    const apiKey = "e45e42937e6542779c3171651250108"; // Use your WeatherAPI key
+
+    async function getWeather() {
+      const cityInput = document.getElementById("cityInput").value.trim();
+      const weatherInfo = document.getElementById("weatherInfo");
+
+      if (cityInput === "") {
+        weatherInfo.innerHTML = "❗ Please enter a city name.";
+        return;
+      }
+
+const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(cityInput)}&aqi=no`;
+
+      weatherInfo.innerHTML = "⏳ Loading...";
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("City not found");
+
+        const data = await response.json();
+        // destructure data
+        const { location, current } = data;
+        const { name, country, localtime } = location;
+        const { temp_c, feelslike_c, condition, humidity, wind_kph, wind_dir } = current;
+
+        weatherInfo.innerHTML = `
+          <div class="city-name">${name}</div>
+          <div class="country-name">${country}</div>
+          <div class="weather-row">
+            <img class="weather-icon" src="https:${condition.icon}" alt="${condition.text}" />
+            <div class="weather-temp">${temp_c}&deg;C</div>
+          </div>
+          <div class="weather-desc">${condition.text}</div>
+          <div class="weather-details">
+            <div>Feels like: <b>${feelslike_c}&deg;C</b></div>
+            <div>💧 Humidity: <b>${humidity}%</b></div>
+            <div>💨 Wind: <b>${wind_kph} km/h ${wind_dir}</b></div>
+          </div>
+          <div class="localtime">Local time: ${localtime}</div>
+        `;
+      } catch (error) {
+        weatherInfo.innerHTML = "❌ Error: " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>

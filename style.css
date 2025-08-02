@@ -1,0 +1,132 @@
+/* Reset & base styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background 0.3s ease-in-out;
+}
+
+/* Container Styling */
+.container {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Heading */
+h1 {
+  font-size: 30px;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+/* Input + Button */
+.search-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"] {
+  flex: 1 1 auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  outline: none;
+  background-color: #f9f9f9;
+}
+
+input[type="text"]:focus {
+  border-color: #4e54c8;
+  box-shadow: 0 0 0 4px rgba(78, 84, 200, 0.15);
+  background-color: #fff;
+}
+
+button {
+  padding: 14px 20px;
+  background: linear-gradient(145deg, #4e54c8, #8f94fb);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(145deg, #3b3fbb, #7a80e6);
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Weather Info Display */
+.weather-info {
+  font-size: 18px;
+  margin-top: 2rem;
+  color: #333;
+  line-height: 1.8;
+}
+
+.weather-info h2 {
+  font-size: 24px;
+  margin-bottom: 1.2rem;
+  color: #222;
+}
+
+.weather-info p {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 17px;
+}
+
+/* Weather Icon */
+.weather-info img {
+  width: 52px;
+  height: 52px;
+  vertical-align: middle;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .search-box {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  input[type="text"] {
+    font-size: 15px;
+  }
+}
